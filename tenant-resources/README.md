@@ -25,13 +25,12 @@ deletes files that have not been modified in over 30 days, so older cache
 entries may need to be downloaded again. Each tenant has its own claims and
 does not share these caches with other tenants.
 
-TriggerTemplates bind these Secrets in the PipelineRun namespace. This
-repository does not create them, so the active pipeline inputs must exist in
-the target namespace under the names their TriggerTemplates reference:
+TriggerTemplates reference these Secrets in each PipelineRun namespace. This
+repository does not create them, so the required Secrets must already exist
+there:
 
-- `docker-config` for container and chart registry authentication
+- `forgejo-docker-config` for container and chart registry authentication
 - `ssh-credentials` for Git access
 - `maven-settings` for Maven builds
 
-The credential provisioning configuration must produce these names, or the
-TriggerTemplates must be updated to match the names it produces.
+Keep these names in sync with the Secret references in the TriggerTemplates.
