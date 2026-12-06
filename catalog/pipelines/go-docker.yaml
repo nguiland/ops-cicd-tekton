@@ -33,9 +33,6 @@ spec:
     - name: registry-host
       type: string
       default: ${IMAGE_REGISTRY_HOST}
-    - name: registry-insecure
-      type: string
-      default: "${IMAGE_REGISTRY_INSECURE}"
     - name: registry-repo
       type: string
       default: ""
@@ -271,8 +268,6 @@ spec:
           value: $(params.context-dir)/Dockerfile
         - name: CONTEXT
           value: $(params.context-dir)
-        - name: INSECURE
-          value: $(params.registry-insecure)
         - name: IMAGE
           value: $(tasks.normalize-registry-host.results.path)/$(tasks.normalize-registry-repo.results.path)/$(tasks.normalize-registry-subpath.results.path):$(tasks.resolve-docker-image-tag.results.image-tag)
       workspaces:

@@ -42,9 +42,6 @@ spec:
     - name: registry-host
       type: string
       default: ${IMAGE_REGISTRY_HOST}
-    - name: registry-insecure
-      type: string
-      default: "${IMAGE_REGISTRY_INSECURE}"
     - name: registry-repo
       type: string
       default: ""
@@ -342,8 +339,6 @@ spec:
       params:
         - name: CONTEXT
           value: $(params.group-id)/$(tasks.get-node-package-details.results.package)
-        - name: INSECURE
-          value: $(params.registry-insecure)
         - name: IMAGE
           value: $(tasks.normalize-registry-host.results.path)/$(tasks.normalize-registry-repo.results.path)/$(tasks.normalize-registry-subpath.results.path):$(tasks.get-node-package-details.results.version)
       workspaces:

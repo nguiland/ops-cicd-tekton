@@ -29,12 +29,6 @@ spec:
     - name: registry-subpath
       default: charts/nguiland
       description: Optional path below the registry repository for publishing charts.
-    - name: registry-insecure
-      type: string
-      default: "${IMAGE_REGISTRY_INSECURE}"
-    - name: registry-ca-bundle
-      type: string
-      default: ""
     - name: excluded-charts
       type: string
       default: ""
@@ -188,10 +182,6 @@ spec:
           value: oci://$(tasks.normalize-registry-host.results.path)/$(tasks.normalize-registry-repo.results.path)
         - name: repo-path
           value: $(tasks.normalize-registry-subpath.results.path)
-        - name: registry-insecure
-          value: $(params.registry-insecure)
-        - name: registry-ca-bundle
-          value: $(params.registry-ca-bundle)
         - name: excluded-charts
           value: $(params.excluded-charts)
       workspaces:

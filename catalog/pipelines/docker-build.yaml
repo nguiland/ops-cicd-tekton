@@ -51,10 +51,6 @@ spec:
       type: string
       default: org.nguiland.infra
       description: The path under registry-repo in which images will be published.
-    - name: registry-insecure
-      type: string
-      default: "${IMAGE_REGISTRY_INSECURE}"
-      description: Whether to allow insecure registry connections.
   workspaces:
     - name: source
     - name: flux-manifests
@@ -251,8 +247,6 @@ spec:
           value: $(params.always-build)
         - name: changed-dirs
           value: $(tasks.detect-changed-docker-contexts.results.contexts)
-        - name: registry-insecure
-          value: $(params.registry-insecure)
       workspaces:
         - name: source
           workspace: source

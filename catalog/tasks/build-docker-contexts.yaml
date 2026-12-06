@@ -28,10 +28,6 @@ spec:
       type: string
       default: "false"
       description: If true, builds all valid subdirectories.
-    - name: registry-insecure
-      type: string
-      default: "false"
-      description: Whether to allow insecure registry connections.
   steps:
     - name: prepare-docker-config
       image: docker.io/library/bash:5.1.4@sha256:c523c636b722339f41b6a431b44588ab2f762c5de5ec3bd7964420ff982fb1d9
@@ -59,8 +55,6 @@ spec:
           value: /tekton/home
         - name: DOCKER_CONFIG
           value: /tekton/home/.docker
-        - name: REGISTRY_INSECURE
-          value: $(params.registry-insecure)
       script: |
         #!/busybox/sh
         set -eu
@@ -101,11 +95,6 @@ spec:
 
             BUILD_DATE=$(date -u +'%Y-%m-%dT%H:%M:%SZ')
 
-            extra_args=""
-            if [ "$REGISTRY_INSECURE" = "true" ]; then
-              extra_args="--insecure --skip-tls-verify"
-            fi
-
             /kaniko/executor \
               --snapshot-mode=redo \
               --context "$BASE/$DIR" \
@@ -113,8 +102,7 @@ spec:
               --destination "$IMAGE_PATH:$VERSION" \
               --destination "$IMAGE_PATH:latest" \
               --build-arg="BUILD_DATE=$BUILD_DATE" \
-              --build-arg="VERSION=$VERSION" \
-              $extra_args
+              --build-arg="VERSION=$VERSION"
           else
             # Only show skip message if we were expecting a specific directory to work
             if [ "$ALWAYS_BUILD" != "true" ]; then

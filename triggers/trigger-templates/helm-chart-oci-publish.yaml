@@ -20,8 +20,6 @@ spec:
       default: nguiland
     - name: registry-subpath
       default: charts/nguiland
-    - name: registry-insecure
-      default: "${IMAGE_REGISTRY_INSECURE}"
     - name: excluded-charts
       default: ""
   resourcetemplates:
@@ -91,7 +89,5 @@ spec:
             value: $(tt.params.registry-repo)
           - name: registry-subpath
             value: $(tt.params.registry-subpath)
-          - name: registry-insecure
-            value: $(tt.params.registry-insecure)
           - name: excluded-charts
             value: $(tt.params.excluded-charts)
