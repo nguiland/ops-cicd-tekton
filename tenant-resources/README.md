@@ -1,11 +1,13 @@
 # Tenant resources for PipelineRuns
 
 These manifests define resources Capsule copies from
-`tekton-tenant-resources` into each tenant namespace where the corresponding
-PipelineRuns will run. Configure Capsule to replicate the ServiceAccounts,
-RoleBindings, and cache-cleanup CronJob to eligible tenant namespaces. The
-PipelineRun cleanup CronJob uses the dedicated `tekton-pipelinerun-cleaner`
-ServiceAccount, which can list and delete PipelineRuns only in its namespace.
+`tekton-tenant-resources` into eligible tenant namespaces where PipelineRuns
+run. Capsule replicates the PipelineRun service accounts and RoleBindings and
+the cache-cleanup CronJob. The `GlobalTenantResource` in the Flux repository
+also creates a Tekton Pruner namespace ConfigMap for those tenants. It retains
+completed PipelineRuns and TaskRuns for one hour. Tekton Pruner is installed
+cluster-wide from `install/pruner` and only prunes namespaces that receive
+this ConfigMap.
 The referenced ClusterRoles are cluster-scoped and remain defined under
 `triggers/rbac`.
 
