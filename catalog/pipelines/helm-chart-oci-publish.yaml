@@ -23,7 +23,7 @@ spec:
     - name: charts-dir
       default: addons
     - name: registry-host
-      default: ${IMAGE_REGISTRY_HOST}
+      default: ${IMAGE_REGISTRY_HOST}:${IMAGE_REGISTRY_PORT}
     - name: registry-repo
       default: ""
     - name: registry-subpath

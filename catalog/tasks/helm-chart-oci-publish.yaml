@@ -18,7 +18,7 @@ spec:
     - name: charts-dir
       default: charts
     - name: registry
-      default: oci://${IMAGE_REGISTRY_HOST}/nguiland
+      default: oci://${IMAGE_REGISTRY_HOST}:${IMAGE_REGISTRY_PORT}/nguiland
     - name: repo-path
       default: charts/nguiland
       description: Optional path below the registry repository for publishing charts.

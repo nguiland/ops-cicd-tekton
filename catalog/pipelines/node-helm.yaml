@@ -41,7 +41,7 @@ spec:
     - name: group-id
     - name: registry-host
       type: string
-      default: ${IMAGE_REGISTRY_HOST}
+      default: ${IMAGE_REGISTRY_HOST}:${IMAGE_REGISTRY_PORT}
     - name: registry-repo
       type: string
       default: ""

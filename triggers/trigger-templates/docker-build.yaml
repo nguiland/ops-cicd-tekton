@@ -76,7 +76,7 @@ spec:
       - name: context-dir
         value: $(tt.params.context-dir)
       - name: registry-host
-        value: ${IMAGE_REGISTRY_HOST}
+        value: ${IMAGE_REGISTRY_HOST}:${IMAGE_REGISTRY_PORT}
       - name: registry-repo
         value: $(tt.params.namespace)
 

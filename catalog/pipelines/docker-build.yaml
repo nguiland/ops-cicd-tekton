@@ -43,7 +43,7 @@ spec:
       description: The subdirectory from which to launch the Docker build
     - name: registry-host
       type: string
-      default: ${IMAGE_REGISTRY_HOST}
+      default: ${IMAGE_REGISTRY_HOST}:${IMAGE_REGISTRY_PORT}
     - name: registry-repo
       type: string
       default: nguiland
