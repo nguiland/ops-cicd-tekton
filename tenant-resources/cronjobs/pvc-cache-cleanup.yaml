@@ -31,8 +31,8 @@ spec:
                   set -euo pipefail
                   for dir in $TARGET_DIRS; do
                     if [ -d "$dir" ]; then
-                      echo "Cleaning files older than ${RETENTION_DAYS} days in $dir..."
-                      find "$dir" -mindepth 1 -type f -mtime +"${RETENTION_DAYS}" -delete
+                      echo "Cleaning files older than $RETENTION_DAYS days in $dir..."
+                      find "$dir" -mindepth 1 -type f -mtime +"$RETENTION_DAYS" -delete
                       find "$dir" -mindepth 1 -type d -empty -delete
                     else
                       echo "Skipping $dir (directory not found)"

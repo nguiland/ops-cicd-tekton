@@ -64,4 +64,4 @@ spec:
 
         yq '.data | to_entries[] | .value style="double"' "$config_map_yaml" > "$output_dir"/[.key]
 
-        printf "The config map's content has been placed in %s\n" "${output_dir}"
+        printf "The config map's content has been placed in %s\n" "$output_dir"
