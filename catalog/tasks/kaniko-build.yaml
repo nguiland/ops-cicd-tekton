@@ -21,6 +21,9 @@ spec:
     - name: CONTEXT
       default: ./
       description: Build context relative to the source workspace.
+    - name: CACHE_REPO
+      default: ""
+      description: Registry repository for cached layers; caching is disabled when empty.
   workspaces:
     - name: source
     - name: dockerconfig
@@ -64,11 +67,18 @@ spec:
           value: $(params.CONTEXT)
         - name: SOURCE_PATH
           value: $(workspaces.source.path)
+        - name: CACHE_REPO
+          value: $(params.CACHE_REPO)
       script: |
         #!/busybox/sh
         set -eu
 
+        if [ -n "$CACHE_REPO" ]; then
+          set -- --cache=true --cache-repo="$CACHE_REPO"
+        fi
+
         /kaniko/executor --force \
+          "$@" \
           --dockerfile="$DOCKERFILE" \
           --context="$SOURCE_PATH/$CONTEXT" \
           --destination="$IMAGE" \
