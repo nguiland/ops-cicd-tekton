@@ -271,7 +271,7 @@ spec:
         - name: IMAGE
           value: $(tasks.normalize-registry-host.results.path)/$(tasks.normalize-registry-repo.results.path)/$(tasks.normalize-registry-subpath.results.path):$(tasks.resolve-docker-image-tag.results.image-tag)
         - name: CACHE_REPO
-          value: $(tasks.normalize-registry-host.results.path)/$(tasks.normalize-registry-repo.results.path)/$(tasks.normalize-registry-subpath.results.path)/kaniko-cache
+          value: $(tasks.normalize-registry-host.results.path)/$(tasks.normalize-registry-repo.results.path)/kaniko-cache
       workspaces:
         - name: source
           workspace: source
