@@ -24,6 +24,8 @@ spec:
     - name: CACHE_REPO
       default: ""
       description: Registry repository for cached layers; caching is disabled when empty.
+    - name: SOURCE_DATE_EPOCH
+      description: Unix timestamp used to normalize build artifact timestamps.
   workspaces:
     - name: source
     - name: dockerconfig
@@ -69,12 +71,16 @@ spec:
           value: $(workspaces.source.path)
         - name: CACHE_REPO
           value: $(params.CACHE_REPO)
+        - name: SOURCE_DATE_EPOCH
+          value: $(params.SOURCE_DATE_EPOCH)
       script: |
         #!/busybox/sh
         set -eu
 
+        set -- --build-arg="SOURCE_DATE_EPOCH=$SOURCE_DATE_EPOCH"
+
         if [ -n "$CACHE_REPO" ]; then
-          set -- --cache=true --cache-repo="$CACHE_REPO"
+          set -- "$@" --cache=true --cache-repo="$CACHE_REPO"
         fi
 
         /kaniko/executor --force \

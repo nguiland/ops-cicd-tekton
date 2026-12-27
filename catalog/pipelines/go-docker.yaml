@@ -272,6 +272,8 @@ spec:
           value: $(tasks.normalize-registry-host.results.path)/$(tasks.normalize-registry-repo.results.path)/$(tasks.normalize-registry-subpath.results.path):$(tasks.resolve-docker-image-tag.results.image-tag)
         - name: CACHE_REPO
           value: $(tasks.normalize-registry-host.results.path)/$(tasks.normalize-registry-repo.results.path)/kaniko-cache
+        - name: SOURCE_DATE_EPOCH
+          value: $(tasks.fetch-source.results.committer-date)
       workspaces:
         - name: source
           workspace: source

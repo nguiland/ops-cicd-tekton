@@ -281,6 +281,8 @@ spec:
           value: $(tasks.normalize-registry-host.results.path)/$(tasks.normalize-registry-repo.results.path)/$(tasks.normalize-registry-subpath.results.path):$(tasks.get-maven-artifact-details.results.version)
         - name: CACHE_REPO
           value: $(tasks.normalize-registry-host.results.path)/$(tasks.normalize-registry-repo.results.path)/kaniko-cache
+        - name: SOURCE_DATE_EPOCH
+          value: $(tasks.fetch-maven-source.results.committer-date)
       workspaces:
         - name: source
           workspace: maven-source
