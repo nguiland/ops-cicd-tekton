@@ -54,7 +54,7 @@ spec:
 
         chmod 700 /tekton/home/.docker
     - name: build-and-push
-      image: gcr.io/kaniko-project/executor:v1.5.1-debug@sha256:e00dfdd4a44097867c8ef671e5a7f3e31d94bd09406dbdfba8a13a63fc6b8060
+      image: ghcr.io/osscontainertools/kaniko:debug@sha256:7530b84d61662a85932d563bfc100cfa81918ec50d3ec6c779b87c30caa660df
       workingDir: $(workspaces.source.path)
       env:
         - name: HOME
@@ -73,6 +73,10 @@ spec:
           value: $(params.CACHE_REPO)
         - name: SOURCE_DATE_EPOCH
           value: $(params.SOURCE_DATE_EPOCH)
+        - name: FF_KANIKO_FROM_PLATFORM
+          value: "true"
+        - name: FF_KANIKO_FROM_PREDEFINED_ARGS
+          value: "true"
       script: |
         #!/busybox/sh
         set -eu
